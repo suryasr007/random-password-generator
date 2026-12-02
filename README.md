@@ -103,10 +103,11 @@ The web app and API are maintained separately in the [`rpg-web` repository](http
 
 ## Contributing
 
-Pull requests are welcome. Run the test suite from the repository root:
+Pull requests are welcome. GitHub Actions runs Ruff and the unit tests on pull requests targeting `main`. To run the same checks locally from the repository root:
 
 ```bash
-python -m unittest
+uv run --locked --python 3.11 ruff check
+uv run --locked --python 3.11 --no-dev python -B -m unittest -v
 ```
 
 ## License
