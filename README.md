@@ -24,6 +24,15 @@ python -m pip install random-password-generator==2.2.0
 
 On Python 3.5, version 2.2.0 falls back to a non-cryptographic random number generator. Use version 3 on a supported Python release for security-sensitive passwords.
 
+## Changelog
+
+### 3.0.0
+
+- **Python support:** Requires Python 3.6 or newer. For Python 3.5, use `2.2.0`.
+- **Secure randomness:** Character selection, length selection, and shuffling now all use the operating system’s secure random source.
+- **Easier configuration:** Pass settings directly to `PasswordGenerator(...)` as keyword arguments. Setting attributes after construction still works.
+- **Stricter validation:** `generate()` rejects configurations that cannot meet the length or character requirements. `shuffle_password()` no longer coerces lengths such as `"20"` or `20.0`; pass `20` instead.
+
 ## Quick start
 
 ```python
@@ -90,12 +99,7 @@ from password_generator import PasswordGenerator
 password = PasswordGenerator().non_duplicate_password(20)
 ```
 
-## Release notes
-
-- **Version 3:** Requires Python 3.6 or newer, uses secure randomness throughout, adds constructor settings ([#171](https://github.com/suryasr007/random-password-generator/issues/171)), and improves input validation.
-- **2.2.0:** Removed runtime dependencies. The web app and API moved to the separate [`rpg-web` repository](https://github.com/suryasr007/rpg-web).
-- **2.1.0:** Began using `secrets.choice` for character selection on Python 3.6 and newer.
-- **1.1.0:** Added character exclusions.
+The web app and API are maintained separately in the [`rpg-web` repository](https://github.com/suryasr007/rpg-web).
 
 ## Contributing
 
