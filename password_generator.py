@@ -6,12 +6,9 @@ Website         : https://suryasr007.github.io
 
 import string
 from copy import deepcopy
-from random import shuffle, randint
+from secrets import SystemRandom
 
-try:
-    from secrets import choice
-except ImportError:
-    from random import choice
+_secure_random = SystemRandom()
 
 
 class PasswordGenerator:
@@ -36,17 +33,30 @@ class PasswordGenerator:
 
     """
 
-    def __init__(self):
-        self.minlen = 6
-        self.maxlen = 16
-        self.minuchars = 1
-        self.minlchars = 1
-        self.minnumbers = 1
-        self.minschars = 1
-        self.excludeuchars = ""
-        self.excludelchars = ""
-        self.excludenumbers = ""
-        self.excludeschars = ""
+    def __init__(
+        self,
+        *,
+        minlen: int = 6,
+        maxlen: int = 16,
+        minuchars: int = 1,
+        minlchars: int = 1,
+        minnumbers: int = 1,
+        minschars: int = 1,
+        excludeuchars: str = "",
+        excludelchars: str = "",
+        excludenumbers: str = "",
+        excludeschars: str = "",
+    ) -> None:
+        self.minlen = minlen
+        self.maxlen = maxlen
+        self.minuchars = minuchars
+        self.minlchars = minlchars
+        self.minnumbers = minnumbers
+        self.minschars = minschars
+        self.excludeuchars = excludeuchars
+        self.excludelchars = excludelchars
+        self.excludenumbers = excludenumbers
+        self.excludeschars = excludeschars
 
         self.lower_chars = string.ascii_lowercase
         self.upper_chars = string.ascii_uppercase
@@ -78,46 +88,46 @@ class PasswordGenerator:
             + self._schars
         )
 
-    def generate(self):
-        """Generates a password using default or custom properties"""
-        if (
-            self.minlen < 0
-            or self.maxlen < 0
-            or self.minuchars < 0
-            or self.minlchars < 0
-            or self.minnumbers < 0
-            or self.minschars < 0
-        ):
-            raise ValueError("Character length should not be negative")
+    def generate(self) -> str:
+        """Generate a password, raising TypeError or ValueError for invalid settings."""
+        for name in ("minlen", "maxlen", "minuchars", "minlchars", "minnumbers", "minschars"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"{name} must be an integer.")
+            if value < 0:
+                raise ValueError(f"{name} must be non-negative.")
+
+        for name in ("excludeuchars", "excludelchars", "excludenumbers", "excludeschars"):
+            if not isinstance(getattr(self, name), str):
+                raise TypeError(f"{name} must be a string.")
 
         if self.minlen > self.maxlen:
-            raise ValueError(
-                "Minimum length cannot be greater than maximum length. The default maximum length is 16."
-            )
+            raise ValueError("minlen cannot be greater than maxlen.")
 
-        collectiveMinLength = (
+        required_length = (
             self.minuchars + self.minlchars + self.minnumbers + self.minschars
         )
+        if required_length > self.maxlen:
+            raise ValueError("Required character counts exceed maxlen.")
 
-        if collectiveMinLength > self.minlen:
-            self.minlen = collectiveMinLength
+        effective_minlen = max(self.minlen, required_length)
 
-        final_pass = [
-            choice(list(set(self.lower_chars) - set(self.excludelchars)))
-            for i in range(self.minlchars)
-        ]
-        final_pass += [
-            choice(list(set(self.upper_chars) - set(self.excludeuchars)))
-            for i in range(self.minuchars)
-        ]
-        final_pass += [
-            choice(list(set(self.numbers_list) - set(self.excludenumbers)))
-            for i in range(self.minnumbers)
-        ]
-        final_pass += [
-            choice(list(set(self._schars) - set(self.excludeschars)))
-            for i in range(self.minschars)
-        ]
+        categories = (
+            ("lowercase letters", self.lower_chars, self.excludelchars, self.minlchars),
+            ("uppercase letters", self.upper_chars, self.excludeuchars, self.minuchars),
+            ("digits", self.numbers_list, self.excludenumbers, self.minnumbers),
+            ("special characters", self._schars, self.excludeschars, self.minschars),
+        )
+        final_pass = []
+        for label, characters, excluded, minimum in categories:
+            slots = range(minimum)
+            if not slots:
+                continue
+            pool = list(set(characters) - set(excluded))
+            if not pool:
+                raise ValueError(f"Required {label} are all excluded.")
+            for _ in slots:
+                final_pass.append(_secure_random.choice(pool))
 
         currentpasslen = len(final_pass)
         all_chars = list(
@@ -131,30 +141,42 @@ class PasswordGenerator:
         )
 
         if len(final_pass) < self.maxlen:
-            randlen = randint(self.minlen, self.maxlen)
-            final_pass += [choice(all_chars) for i in range(randlen - currentpasslen)]
+            randlen = _secure_random.randint(effective_minlen, self.maxlen)
+            final_pass += [
+                _secure_random.choice(all_chars) for i in range(randlen - currentpasslen)
+            ]
 
-        shuffle(final_pass)
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
-    def shuffle_password(self, password, maxlen):
-        """Shuffle the given charactes to return a password."""
-        final_pass = [choice(list(password)) for i in range(int(maxlen))]
-        shuffle(final_pass)
+    def shuffle_password(self, password: str, maxlen: int) -> str:
+        """Return maxlen characters sampled with replacement from password."""
+        if not isinstance(password, str):
+            raise TypeError("password must be a string of characters to sample from.")
+        if isinstance(maxlen, bool) or not isinstance(maxlen, int):
+            raise TypeError("maxlen must be an integer.")
+        if maxlen < 0:
+            raise ValueError("maxlen must be non-negative.")
+        if maxlen and not password:
+            raise ValueError("password must not be empty when maxlen is positive.")
+
+        final_pass = [_secure_random.choice(password) for _ in range(maxlen)]
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
-    def non_duplicate_password(self, maxlen):
-        """Generate a non-duplicate key of given length"""
+    def non_duplicate_password(self, maxlen: int) -> str:
+        """Generate a password with no repeated characters."""
+        limit = len(self._allchars)
+        if maxlen > limit:
+            raise ValueError(f"maxlen cannot exceed {limit} characters.")
+
         allchars = deepcopy(self._allchars)
         final_pass = []
-        try:
-            for i in range(maxlen):
-                character = choice(allchars)
-                element_index = allchars.index(character)
-                final_pass.append(character)
-                allchars.pop(element_index)
-        except IndexError as e:
-            raise ValueError("Length should be less than 77 characters.")
+        for _ in range(maxlen):
+            character = _secure_random.choice(allchars)
+            element_index = allchars.index(character)
+            final_pass.append(character)
+            allchars.pop(element_index)
 
-        shuffle(final_pass)
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)

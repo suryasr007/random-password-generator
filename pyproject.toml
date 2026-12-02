@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "random-password-generator"
+version = "3.0.0"
+description = "A configurable, dependency-free password generator for Python"
+readme = "README.md"
+requires-python = ">=3.6"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/suryasr007/random-password-generator"
+Issues = "https://github.com/suryasr007/random-password-generator/issues"
+
+[tool.setuptools]
+py-modules = ["password_generator"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6 ; python_full_version >= '3.11'",
+]
