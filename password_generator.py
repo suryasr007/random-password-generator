@@ -149,8 +149,17 @@ class PasswordGenerator:
         return "".join(final_pass)
 
     def shuffle_password(self, password, maxlen):
-        """Shuffle the given charactes to return a password."""
-        final_pass = [_secure_random.choice(list(password)) for i in range(int(maxlen))]
+        """Return maxlen characters sampled with replacement from password."""
+        if not isinstance(password, str):
+            raise TypeError("password must be a string of characters to sample from.")
+        if isinstance(maxlen, bool) or not isinstance(maxlen, int):
+            raise TypeError("maxlen must be an integer.")
+        if maxlen < 0:
+            raise ValueError("maxlen must be non-negative.")
+        if maxlen and not password:
+            raise ValueError("password must not be empty when maxlen is positive.")
+
+        final_pass = [_secure_random.choice(password) for _ in range(maxlen)]
         _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 

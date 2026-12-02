@@ -127,6 +127,30 @@ class TestRPG(unittest.TestCase):
         self.assertEqual(len(password), 20)
         self.assertTrue(set(password) <= set('ab'))
 
+    def test_shuffle_password_rejects_invalid_length(self):
+        pg = PasswordGenerator()
+        for length, error in ((-1, ValueError), (1.5, TypeError), ("2", TypeError), (True, TypeError)):
+            with self.subTest(length=length):
+                with self.assertRaisesRegex(error, "maxlen"):
+                    pg.shuffle_password("ab", length)
+
+    def test_shuffle_password_rejects_non_string_characters(self):
+        pg = PasswordGenerator()
+        for characters in (None, ["a", "b"], b"ab"):
+            with self.subTest(characters=characters):
+                with self.assertRaisesRegex(TypeError, "password.*string"):
+                    pg.shuffle_password(characters, 2)
+
+    def test_shuffle_password_rejects_empty_characters_for_positive_length(self):
+        pg = PasswordGenerator()
+        with self.assertRaisesRegex(ValueError, "password.*empty"):
+            pg.shuffle_password("", 1)
+
+    def test_shuffle_password_allows_zero_length(self):
+        pg = PasswordGenerator()
+        self.assertEqual(pg.shuffle_password("ab", 0), "")
+        self.assertEqual(pg.shuffle_password("", 0), "")
+
     def test_non_duplicate_password(self):
         pg = PasswordGenerator()
         password = pg.non_duplicate_password(20)

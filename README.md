@@ -96,12 +96,12 @@ password = pwo.generate()
 ```
 
 ## Generate a password from given characters
-``` python
-  pwo = PasswordGenerator()
 
-  # It takes two arguments
-  # required characters and length of required password
-  pwo.shuffle_password('sdafasdf#@&^#&234u8', 20)
+`shuffle_password(password, maxlen)` samples from the supplied string with replacement, so characters can repeat and the result can be longer than the input. `maxlen` is the exact output length and must be a non-negative integer (not a boolean). A length of `0` returns `""`; a positive length requires a non-empty string.
+
+```python
+pwo = PasswordGenerator()
+password = pwo.shuffle_password("abc123!@#", 20)
 ```
 
 ## Generate Non Duplicate Password
