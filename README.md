@@ -26,6 +26,10 @@ On Python 3.5, version 2.2.0 falls back to a non-cryptographic random number gen
 
 ## Changelog
 
+### 3.0.1
+
+- Packaging and CI maintenance only. The public API and Python version requirements are unchanged.
+
 ### 3.0.0
 
 - **Python support:** Requires Python 3.6 or newer. For Python 3.5, use `2.2.0`.
