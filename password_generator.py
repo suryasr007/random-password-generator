@@ -76,7 +76,7 @@ class PasswordGenerator:
         )
 
     def generate(self):
-        """Generates a password using default or custom properties"""
+        """Generate a password, or raise ValueError if required counts exceed maxlen."""
         if (
             self.minlen < 0
             or self.maxlen < 0
@@ -92,12 +92,13 @@ class PasswordGenerator:
                 "Minimum length cannot be greater than maximum length. The default maximum length is 16."
             )
 
-        collectiveMinLength = (
+        required_length = (
             self.minuchars + self.minlchars + self.minnumbers + self.minschars
         )
+        if required_length > self.maxlen:
+            raise ValueError("Required character counts exceed maxlen.")
 
-        if collectiveMinLength > self.minlen:
-            self.minlen = collectiveMinLength
+        effective_minlen = max(self.minlen, required_length)
 
         final_pass = [
             _secure_random.choice(list(set(self.lower_chars) - set(self.excludelchars)))
@@ -128,7 +129,7 @@ class PasswordGenerator:
         )
 
         if len(final_pass) < self.maxlen:
-            randlen = _secure_random.randint(self.minlen, self.maxlen)
+            randlen = _secure_random.randint(effective_minlen, self.maxlen)
             final_pass += [
                 _secure_random.choice(all_chars) for i in range(randlen - currentpasslen)
             ]

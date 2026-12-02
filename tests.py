@@ -20,6 +20,28 @@ class TestRPG(unittest.TestCase):
         pg.maxlen = length
         self.assertEqual(len(pg.generate()), length)
     
+    def test_generate_rejects_required_counts_above_maxlen(self):
+        pg = PasswordGenerator()
+        pg.maxlen = 6
+        pg.minuchars = 4
+
+        with self.assertRaisesRegex(ValueError, 'maxlen'):
+            pg.generate()
+
+        self.assertEqual(pg.minlen, 6)
+
+    def test_generate_accepts_required_counts_equal_to_maxlen(self):
+        pg = PasswordGenerator()
+        pg.minlen = 6
+        pg.maxlen = 7
+        pg.minuchars = 4
+
+        password = pg.generate()
+
+        self.assertEqual(len(password), 7)
+        self.assertEqual(sum(char.isupper() for char in password), 4)
+        self.assertEqual(pg.minlen, 6)
+
     def test_exclude_chars(self):
         """Test generate() for excluding chars"""
         pg = PasswordGenerator()
