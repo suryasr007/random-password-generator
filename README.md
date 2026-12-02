@@ -58,6 +58,8 @@ Starting with version 3, you can pass any of the settings below as optional keyw
 | excludenumbers | Digits to exclude                                 | `""` |
 | excludeschars | Special characters to exclude                     | `""` |
 
+If exclusions remove every character from a category with a positive minimum, `generate()` raises a `ValueError` naming that category. To omit an entire category, set its minimum to `0` and exclude all its characters.
+
 
 ## Changes in version 3
 

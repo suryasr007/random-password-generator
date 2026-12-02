@@ -89,7 +89,7 @@ class PasswordGenerator:
         )
 
     def generate(self):
-        """Generate a password, or raise ValueError if required counts exceed maxlen."""
+        """Generate a password, raising ValueError for unsatisfiable requirements."""
         if (
             self.minlen < 0
             or self.maxlen < 0
@@ -113,22 +113,21 @@ class PasswordGenerator:
 
         effective_minlen = max(self.minlen, required_length)
 
-        final_pass = [
-            _secure_random.choice(list(set(self.lower_chars) - set(self.excludelchars)))
-            for i in range(self.minlchars)
-        ]
-        final_pass += [
-            _secure_random.choice(list(set(self.upper_chars) - set(self.excludeuchars)))
-            for i in range(self.minuchars)
-        ]
-        final_pass += [
-            _secure_random.choice(list(set(self.numbers_list) - set(self.excludenumbers)))
-            for i in range(self.minnumbers)
-        ]
-        final_pass += [
-            _secure_random.choice(list(set(self._schars) - set(self.excludeschars)))
-            for i in range(self.minschars)
-        ]
+        categories = (
+            ("lowercase letters", self.lower_chars, self.excludelchars, self.minlchars),
+            ("uppercase letters", self.upper_chars, self.excludeuchars, self.minuchars),
+            ("digits", self.numbers_list, self.excludenumbers, self.minnumbers),
+            ("special characters", self._schars, self.excludeschars, self.minschars),
+        )
+        final_pass = []
+        for label, characters, excluded, minimum in categories:
+            slots = range(minimum)
+            if not slots:
+                continue
+            pool = list(set(characters) - set(excluded))
+            if not pool:
+                raise ValueError("Required {} are all excluded.".format(label))
+            final_pass.extend(_secure_random.choice(pool) for _ in slots)
 
         currentpasslen = len(final_pass)
         all_chars = list(

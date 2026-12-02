@@ -69,6 +69,29 @@ class TestRPG(unittest.TestCase):
         pg.excludeuchars="A"
         self.assertNotIn("A",pg.generate())
 
+    def test_generate_rejects_empty_required_category(self):
+        pg = PasswordGenerator()
+        categories = (
+            ("lowercase letters", "excludelchars", pg.lower_chars),
+            ("uppercase letters", "excludeuchars", pg.upper_chars),
+            ("digits", "excludenumbers", pg.numbers_list),
+            ("special characters", "excludeschars", "".join(pg._schars)),
+        )
+        for label, setting, characters in categories:
+            with self.subTest(category=label):
+                generator = PasswordGenerator(**{setting: characters})
+                with self.assertRaisesRegex(ValueError, label):
+                    generator.generate()
+
+    def test_generate_allows_empty_optional_category(self):
+        pg = PasswordGenerator(minlchars=0)
+        pg.excludelchars = pg.lower_chars
+
+        password = pg.generate()
+
+        self.assertTrue(6 <= len(password) <= 16)
+        self.assertFalse(any(char.islower() for char in password))
+
     def test_shuffle_password(self):
         pg = PasswordGenerator()
         password = pg.shuffle_password('ab', 20)
