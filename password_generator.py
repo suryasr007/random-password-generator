@@ -36,17 +36,17 @@ class PasswordGenerator:
     def __init__(
         self,
         *,
-        minlen=6,
-        maxlen=16,
-        minuchars=1,
-        minlchars=1,
-        minnumbers=1,
-        minschars=1,
-        excludeuchars="",
-        excludelchars="",
-        excludenumbers="",
-        excludeschars="",
-    ):
+        minlen: int = 6,
+        maxlen: int = 16,
+        minuchars: int = 1,
+        minlchars: int = 1,
+        minnumbers: int = 1,
+        minschars: int = 1,
+        excludeuchars: str = "",
+        excludelchars: str = "",
+        excludenumbers: str = "",
+        excludeschars: str = "",
+    ) -> None:
         self.minlen = minlen
         self.maxlen = maxlen
         self.minuchars = minuchars
@@ -88,7 +88,7 @@ class PasswordGenerator:
             + self._schars
         )
 
-    def generate(self):
+    def generate(self) -> str:
         """Generate a password, raising TypeError or ValueError for invalid settings."""
         for name in ("minlen", "maxlen", "minuchars", "minlchars", "minnumbers", "minschars"):
             value = getattr(self, name)
@@ -126,7 +126,8 @@ class PasswordGenerator:
             pool = list(set(characters) - set(excluded))
             if not pool:
                 raise ValueError(f"Required {label} are all excluded.")
-            final_pass.extend(_secure_random.choice(pool) for _ in slots)
+            for _ in slots:
+                final_pass.append(_secure_random.choice(pool))
 
         currentpasslen = len(final_pass)
         all_chars = list(
@@ -148,7 +149,7 @@ class PasswordGenerator:
         _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
-    def shuffle_password(self, password, maxlen):
+    def shuffle_password(self, password: str, maxlen: int) -> str:
         """Return maxlen characters sampled with replacement from password."""
         if not isinstance(password, str):
             raise TypeError("password must be a string of characters to sample from.")
@@ -163,7 +164,7 @@ class PasswordGenerator:
         _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
-    def non_duplicate_password(self, maxlen):
+    def non_duplicate_password(self, maxlen: int) -> str:
         """Generate a password with no repeated characters."""
         limit = len(self._allchars)
         if maxlen > limit:
