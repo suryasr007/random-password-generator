@@ -43,6 +43,35 @@ class TestRPG(unittest.TestCase):
         self.assertEqual(sum(not char.isalnum() for char in password), 5)
         self.assertTrue(set(password).isdisjoint("IOlo01!?"))
 
+    def test_generate_validates_numeric_settings(self):
+        settings = ("minlen", "maxlen", "minuchars", "minlchars", "minnumbers", "minschars")
+        invalid_values = ((True, TypeError), (1.5, TypeError), ("1", TypeError), (-1, ValueError))
+        for name in settings:
+            for value, error in invalid_values:
+                with self.subTest(setting=name, value=value):
+                    pg = PasswordGenerator()
+                    setattr(pg, name, value)
+                    with self.assertRaisesRegex(error, name):
+                        pg.generate()
+
+    def test_generate_rejects_non_string_exclusions(self):
+        for name in ("excludeuchars", "excludelchars", "excludenumbers", "excludeschars"):
+            with self.subTest(setting=name):
+                pg = PasswordGenerator(**{name: ["A"]})
+                with self.assertRaisesRegex(TypeError, name):
+                    pg.generate()
+
+    def test_generate_rejects_minlen_above_maxlen(self):
+        pg = PasswordGenerator(minlen=7, maxlen=6)
+        with self.assertRaisesRegex(ValueError, "minlen.*maxlen"):
+            pg.generate()
+
+    def test_generate_allows_zero_length_when_no_characters_are_required(self):
+        pg = PasswordGenerator(
+            minlen=0, maxlen=0, minuchars=0, minlchars=0, minnumbers=0, minschars=0
+        )
+        self.assertEqual(pg.generate(), "")
+
     def test_generate_rejects_required_counts_above_maxlen(self):
         pg = PasswordGenerator(maxlen=6, minuchars=4)
 

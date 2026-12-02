@@ -43,7 +43,7 @@ On Python 3.5, version 2.2.0 uses a non-cryptographic random number generator. U
 
 ## Configuration
 
-Starting with version 3, you can pass any of the settings below as optional keyword arguments to `PasswordGenerator()`. Omitted settings keep their defaults, and you can still change the attributes after creating an instance. `generate()` validates the length and character-count constraints when called.
+Starting with version 3, you can pass any of the settings below as optional keyword arguments to `PasswordGenerator()`. Omitted settings keep their defaults, and you can still change the attributes after creating an instance. `generate()` validates the settings when called.
 
 | property   |                          Description                 | Default |
 | ---------- |------------------------------------------------------| ------- |
@@ -57,6 +57,8 @@ Starting with version 3, you can pass any of the settings below as optional keyw
 | excludelchars | Lowercase letters to exclude                      | `""` |
 | excludenumbers | Digits to exclude                                 | `""` |
 | excludeschars | Special characters to exclude                     | `""` |
+
+Lengths and minimum counts must be non-negative integers, not booleans, and exclusions must be strings. Incorrect types raise `TypeError`. Negative values, `minlen` above `maxlen`, and minimum character counts that add up to more than `maxlen` raise `ValueError`.
 
 If exclusions remove every character from a category with a positive minimum, `generate()` raises a `ValueError` naming that category. To omit an entire category, set its minimum to `0` and exclude all its characters.
 

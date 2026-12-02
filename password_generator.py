@@ -89,21 +89,20 @@ class PasswordGenerator:
         )
 
     def generate(self):
-        """Generate a password, raising ValueError for unsatisfiable requirements."""
-        if (
-            self.minlen < 0
-            or self.maxlen < 0
-            or self.minuchars < 0
-            or self.minlchars < 0
-            or self.minnumbers < 0
-            or self.minschars < 0
-        ):
-            raise ValueError("Character length should not be negative")
+        """Generate a password, raising TypeError or ValueError for invalid settings."""
+        for name in ("minlen", "maxlen", "minuchars", "minlchars", "minnumbers", "minschars"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError("{} must be an integer.".format(name))
+            if value < 0:
+                raise ValueError("{} must be non-negative.".format(name))
+
+        for name in ("excludeuchars", "excludelchars", "excludenumbers", "excludeschars"):
+            if not isinstance(getattr(self, name), str):
+                raise TypeError("{} must be a string.".format(name))
 
         if self.minlen > self.maxlen:
-            raise ValueError(
-                "Minimum length cannot be greater than maximum length. The default maximum length is 16."
-            )
+            raise ValueError("minlen cannot be greater than maxlen.")
 
         required_length = (
             self.minuchars + self.minlchars + self.minnumbers + self.minschars
