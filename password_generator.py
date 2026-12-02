@@ -33,17 +33,30 @@ class PasswordGenerator:
 
     """
 
-    def __init__(self):
-        self.minlen = 6
-        self.maxlen = 16
-        self.minuchars = 1
-        self.minlchars = 1
-        self.minnumbers = 1
-        self.minschars = 1
-        self.excludeuchars = ""
-        self.excludelchars = ""
-        self.excludenumbers = ""
-        self.excludeschars = ""
+    def __init__(
+        self,
+        *,
+        minlen=6,
+        maxlen=16,
+        minuchars=1,
+        minlchars=1,
+        minnumbers=1,
+        minschars=1,
+        excludeuchars="",
+        excludelchars="",
+        excludenumbers="",
+        excludeschars="",
+    ):
+        self.minlen = minlen
+        self.maxlen = maxlen
+        self.minuchars = minuchars
+        self.minlchars = minlchars
+        self.minnumbers = minnumbers
+        self.minschars = minschars
+        self.excludeuchars = excludeuchars
+        self.excludelchars = excludelchars
+        self.excludenumbers = excludenumbers
+        self.excludeschars = excludeschars
 
         self.lower_chars = string.ascii_lowercase
         self.upper_chars = string.ascii_uppercase

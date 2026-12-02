@@ -26,8 +26,7 @@ On Python 3.5, version 2.2.0 uses a non-cryptographic random number generator. U
 ## Usage
  * Install the package.
  * Import the package.
- * Create an instance
- * Modify the default properties. (Optional)
+ * Create an instance, optionally passing configuration as keyword arguments.
  * Generate the password (Default length of password 6-16 unless specified via properties).
 
 ``` bash
@@ -44,6 +43,8 @@ On Python 3.5, version 2.2.0 uses a non-cryptographic random number generator. U
 
 ## Configuration
 
+Starting with version 3, you can pass any of the settings below as optional keyword arguments to `PasswordGenerator()`. Omitted settings keep their defaults, and you can still change the attributes after creating an instance. `generate()` validates the length and character-count constraints when called.
+
 | property   |                          Description                 | Default |
 | ---------- |------------------------------------------------------| ------- |
 | minlen     |   Minimum length of the password                     | 6 |
@@ -52,7 +53,15 @@ On Python 3.5, version 2.2.0 uses a non-cryptographic random number generator. U
 | minlchars  |   Minimum lower case characters required in password | 1 |
 | minnumbers |   Minimum numbers required in password               | 1 |
 | minschars  |   Minimum special characters in the password         | 1 |
+| excludeuchars | Uppercase letters to exclude                      | `""` |
+| excludelchars | Lowercase letters to exclude                      | `""` |
+| excludenumbers | Digits to exclude                                 | `""` |
+| excludeschars | Special characters to exclude                     | `""` |
 
+
+## Changes in version 3
+
+- Configure password lengths, minimum character counts, and exclusions when creating a `PasswordGenerator` ([#171](https://github.com/suryasr007/random-password-generator/issues/171)). Existing code that sets attributes after construction still works.
 
 ## Update V2.2.0
 Application is now minimal(No dependencies). The API and WEB version are moved to https://github.com/suryasr007/rpg-web
@@ -75,18 +84,11 @@ example:
 
 
 ## Generate a custom password
-``` python
-  pwo = PasswordGenerator()
+```python
+from password_generator import PasswordGenerator
 
-  # All properties are optional
-  pwo.minlen = 30 # (Optional)
-  pwo.maxlen = 30 # (Optional)
-  pwo.minuchars = 2 # (Optional)
-  pwo.minlchars = 3 # (Optional)
-  pwo.minnumbers = 1 # (Optional)
-  pwo.minschars = 1 # (Optional)
-
-  pwo.generate()
+pwo = PasswordGenerator(minlen=30, maxlen=30, minuchars=2, minlchars=3, excludeuchars="IO")
+password = pwo.generate()
 ```
 
 ## Generate a password from given characters

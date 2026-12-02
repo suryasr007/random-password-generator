@@ -20,10 +20,31 @@ class TestRPG(unittest.TestCase):
         pg.maxlen = length
         self.assertEqual(len(pg.generate()), length)
     
+    def test_generate_with_constructor_settings(self):
+        pg = PasswordGenerator(
+            minlen=14,
+            maxlen=14,
+            minuchars=2,
+            minlchars=3,
+            minnumbers=4,
+            minschars=5,
+            excludeuchars="IO",
+            excludelchars="lo",
+            excludenumbers="01",
+            excludeschars="!?",
+        )
+
+        password = pg.generate()
+
+        self.assertEqual(len(password), 14)
+        self.assertEqual(sum(char.isupper() for char in password), 2)
+        self.assertEqual(sum(char.islower() for char in password), 3)
+        self.assertEqual(sum(char.isdigit() for char in password), 4)
+        self.assertEqual(sum(not char.isalnum() for char in password), 5)
+        self.assertTrue(set(password).isdisjoint("IOlo01!?"))
+
     def test_generate_rejects_required_counts_above_maxlen(self):
-        pg = PasswordGenerator()
-        pg.maxlen = 6
-        pg.minuchars = 4
+        pg = PasswordGenerator(maxlen=6, minuchars=4)
 
         with self.assertRaisesRegex(ValueError, 'maxlen'):
             pg.generate()
