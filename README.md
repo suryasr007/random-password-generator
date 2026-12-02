@@ -1,6 +1,9 @@
 # Random Password Generator
 
 [![PyPI version](https://img.shields.io/pypi/v/random-password-generator)](https://pypi.org/project/random-password-generator/)
+[![Pull request checks](https://github.com/suryasr007/random-password-generator/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/suryasr007/random-password-generator/actions/workflows/ci.yml)
+[![Python 3.6 or newer](https://img.shields.io/badge/Python-3.6%2B-blue)](#python-compatibility)
+[![MIT license](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 A dependency-free Python library for generating passwords with configurable lengths, character requirements, and exclusions. Version 3 uses the operating system’s cryptographically secure randomness for character selection, length selection, and shuffling.
 
