@@ -1,17 +1,27 @@
 # Random password Generator
 [![PyPI version](https://img.shields.io/badge/PYPI-V%202.2.0-blue.svg)](https://pypi.org/project/random-password-generator)
-[![CircleCI](https://circleci.com/gh/suryasr007/random-password-generator/tree/master.svg?style=svg)](https://circleci.com/gh/suryasr007/random-password-generator/tree/master)
+
 
 #### A minimal and custom random password generator.
- * No dependencies. This source version requires Python 3.6 or newer.
+ * No dependencies.
  * Character selection, length selection, and shuffling use the operating system's cryptographically secure random source.
  * Generate a simple password of default length 6-16.
  * Generate a password with custom properties.
  * Generate a password from given characters.
  * Generate Non Duplicate Password.
- * Available at https://random-pg.herokuapp.com/ (API and WEB versions are available @ https://github.com/suryasr007/rpg-web repo)
+
 
 ### [NOTICE] API and WEB versions are now moved to https://github.com/suryasr007/rpg-web
+
+## Python compatibility
+
+Version 3 requires Python 3.6 or newer. If you're using Python 3.5, install version 2.2.0:
+
+```bash
+python -m pip install random-password-generator==2.2.0
+```
+
+On Python 3.5, version 2.2.0 uses a non-cryptographic random number generator. Use version 3 on a newer Python for security-sensitive passwords.
 
 ## Usage
  * Install the package.
