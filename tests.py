@@ -3,7 +3,9 @@ Test Cases for random password generator
 """
 
 import unittest
+
 from password_generator import PasswordGenerator
+
 
 class TestRPG(unittest.TestCase):
 
@@ -130,16 +132,16 @@ class TestRPG(unittest.TestCase):
     def test_shuffle_password_rejects_invalid_length(self):
         pg = PasswordGenerator()
         for length, error in ((-1, ValueError), (1.5, TypeError), ("2", TypeError), (True, TypeError)):
-            with self.subTest(length=length):
-                with self.assertRaisesRegex(error, "maxlen"):
-                    pg.shuffle_password("ab", length)
+            with self.subTest(length=length), self.assertRaisesRegex(error, "maxlen"):
+                pg.shuffle_password("ab", length)
 
     def test_shuffle_password_rejects_non_string_characters(self):
         pg = PasswordGenerator()
         for characters in (None, ["a", "b"], b"ab"):
-            with self.subTest(characters=characters):
-                with self.assertRaisesRegex(TypeError, "password.*string"):
-                    pg.shuffle_password(characters, 2)
+            with self.subTest(characters=characters), self.assertRaisesRegex(
+                TypeError, "password.*string"
+            ):
+                pg.shuffle_password(characters, 2)
 
     def test_shuffle_password_rejects_empty_characters_for_positive_length(self):
         pg = PasswordGenerator()

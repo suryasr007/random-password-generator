@@ -93,13 +93,13 @@ class PasswordGenerator:
         for name in ("minlen", "maxlen", "minuchars", "minlchars", "minnumbers", "minschars"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, int):
-                raise TypeError("{} must be an integer.".format(name))
+                raise TypeError(f"{name} must be an integer.")
             if value < 0:
-                raise ValueError("{} must be non-negative.".format(name))
+                raise ValueError(f"{name} must be non-negative.")
 
         for name in ("excludeuchars", "excludelchars", "excludenumbers", "excludeschars"):
             if not isinstance(getattr(self, name), str):
-                raise TypeError("{} must be a string.".format(name))
+                raise TypeError(f"{name} must be a string.")
 
         if self.minlen > self.maxlen:
             raise ValueError("minlen cannot be greater than maxlen.")
@@ -125,7 +125,7 @@ class PasswordGenerator:
                 continue
             pool = list(set(characters) - set(excluded))
             if not pool:
-                raise ValueError("Required {} are all excluded.".format(label))
+                raise ValueError(f"Required {label} are all excluded.")
             final_pass.extend(_secure_random.choice(pool) for _ in slots)
 
         currentpasslen = len(final_pass)
@@ -167,7 +167,7 @@ class PasswordGenerator:
         """Generate a password with no repeated characters."""
         limit = len(self._allchars)
         if maxlen > limit:
-            raise ValueError("maxlen cannot exceed {} characters.".format(limit))
+            raise ValueError(f"maxlen cannot exceed {limit} characters.")
 
         allchars = deepcopy(self._allchars)
         final_pass = []
