@@ -22,6 +22,7 @@ setup(
     author_email='94suryateja@gmail.com',
     license='MIT',
     py_modules=['password_generator'],
+    python_requires='>=3.6',
     classifiers=[
         # How mature is this project? Common values are
         #   3 - Alpha
@@ -33,7 +34,7 @@ setup(
         'License :: OSI Approved :: MIT License',
         'Natural Language :: English',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.5',
+        'Programming Language :: Python :: 3 :: Only',
         'Programming Language :: Python :: 3.6',
         'Programming Language :: Python :: 3.7',
         'Topic :: Utilities',

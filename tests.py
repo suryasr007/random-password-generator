@@ -26,6 +26,18 @@ class TestRPG(unittest.TestCase):
         pg.excludeuchars="A"
         self.assertNotIn("A",pg.generate())
 
+    def test_shuffle_password(self):
+        pg = PasswordGenerator()
+        password = pg.shuffle_password('ab', 20)
+        self.assertEqual(len(password), 20)
+        self.assertTrue(set(password) <= set('ab'))
+
+    def test_non_duplicate_password(self):
+        pg = PasswordGenerator()
+        password = pg.non_duplicate_password(20)
+        self.assertEqual(len(password), 20)
+        self.assertEqual(len(set(password)), 20)
+
 
 if __name__ == '__main__':
     unittest.main()

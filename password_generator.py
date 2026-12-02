@@ -6,12 +6,9 @@ Website         : https://suryasr007.github.io
 
 import string
 from copy import deepcopy
-from random import shuffle, randint
+from secrets import SystemRandom
 
-try:
-    from secrets import choice
-except ImportError:
-    from random import choice
+_secure_random = SystemRandom()
 
 
 class PasswordGenerator:
@@ -103,19 +100,19 @@ class PasswordGenerator:
             self.minlen = collectiveMinLength
 
         final_pass = [
-            choice(list(set(self.lower_chars) - set(self.excludelchars)))
+            _secure_random.choice(list(set(self.lower_chars) - set(self.excludelchars)))
             for i in range(self.minlchars)
         ]
         final_pass += [
-            choice(list(set(self.upper_chars) - set(self.excludeuchars)))
+            _secure_random.choice(list(set(self.upper_chars) - set(self.excludeuchars)))
             for i in range(self.minuchars)
         ]
         final_pass += [
-            choice(list(set(self.numbers_list) - set(self.excludenumbers)))
+            _secure_random.choice(list(set(self.numbers_list) - set(self.excludenumbers)))
             for i in range(self.minnumbers)
         ]
         final_pass += [
-            choice(list(set(self._schars) - set(self.excludeschars)))
+            _secure_random.choice(list(set(self._schars) - set(self.excludeschars)))
             for i in range(self.minschars)
         ]
 
@@ -131,16 +128,18 @@ class PasswordGenerator:
         )
 
         if len(final_pass) < self.maxlen:
-            randlen = randint(self.minlen, self.maxlen)
-            final_pass += [choice(all_chars) for i in range(randlen - currentpasslen)]
+            randlen = _secure_random.randint(self.minlen, self.maxlen)
+            final_pass += [
+                _secure_random.choice(all_chars) for i in range(randlen - currentpasslen)
+            ]
 
-        shuffle(final_pass)
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
     def shuffle_password(self, password, maxlen):
         """Shuffle the given charactes to return a password."""
-        final_pass = [choice(list(password)) for i in range(int(maxlen))]
-        shuffle(final_pass)
+        final_pass = [_secure_random.choice(list(password)) for i in range(int(maxlen))]
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
     def non_duplicate_password(self, maxlen):
@@ -149,12 +148,12 @@ class PasswordGenerator:
         final_pass = []
         try:
             for i in range(maxlen):
-                character = choice(allchars)
+                character = _secure_random.choice(allchars)
                 element_index = allchars.index(character)
                 final_pass.append(character)
                 allchars.pop(element_index)
         except IndexError as e:
             raise ValueError("Length should be less than 77 characters.")
 
-        shuffle(final_pass)
+        _secure_random.shuffle(final_pass)
         return "".join(final_pass)

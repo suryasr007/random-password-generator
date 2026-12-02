@@ -3,7 +3,8 @@
 [![CircleCI](https://circleci.com/gh/suryasr007/random-password-generator/tree/master.svg?style=svg)](https://circleci.com/gh/suryasr007/random-password-generator/tree/master)
 
 #### A minimal and custom random password generator.
- * No dependencies.
+ * No dependencies. This source version requires Python 3.6 or newer.
+ * Character selection, length selection, and shuffling use the operating system's cryptographically secure random source.
  * Generate a simple password of default length 6-16.
  * Generate a password with custom properties.
  * Generate a password from given characters.
@@ -47,7 +48,7 @@
 Application is now minimal(No dependencies). The API and WEB version are moved to https://github.com/suryasr007/rpg-web
 
 ## Update V2.1.0
-Application uses [secrets](https://docs.python.org/3/library/secrets.html) module instead of `random` module on Python environments above 3.6.
+Version 2.1.0 began using [`secrets.choice`](https://docs.python.org/3/library/secrets.html#secrets.choice) for character selection on Python 3.6 and newer.
 
 ## Update V1.1.0
 From version 1.1.0, Characters can be excluded from the required password by setting the properties on PasswordGenerator object
