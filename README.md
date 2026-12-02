@@ -104,7 +104,10 @@ pwo = PasswordGenerator()
 password = pwo.shuffle_password("abc123!@#", 20)
 ```
 
-## Generate Non Duplicate Password
+## Generate a password without repeated characters
+
+`non_duplicate_password(maxlen)` uses the built-in pool of 80 distinct characters. A length of 80 is valid; a longer request raises `ValueError`.
+
 ``` python
   pwo = PasswordGenerator()
 

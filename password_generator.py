@@ -164,17 +164,18 @@ class PasswordGenerator:
         return "".join(final_pass)
 
     def non_duplicate_password(self, maxlen):
-        """Generate a non-duplicate key of given length"""
+        """Generate a password with no repeated characters."""
+        limit = len(self._allchars)
+        if maxlen > limit:
+            raise ValueError("maxlen cannot exceed {} characters.".format(limit))
+
         allchars = deepcopy(self._allchars)
         final_pass = []
-        try:
-            for i in range(maxlen):
-                character = _secure_random.choice(allchars)
-                element_index = allchars.index(character)
-                final_pass.append(character)
-                allchars.pop(element_index)
-        except IndexError as e:
-            raise ValueError("Length should be less than 77 characters.")
+        for _ in range(maxlen):
+            character = _secure_random.choice(allchars)
+            element_index = allchars.index(character)
+            final_pass.append(character)
+            allchars.pop(element_index)
 
         _secure_random.shuffle(final_pass)
         return "".join(final_pass)

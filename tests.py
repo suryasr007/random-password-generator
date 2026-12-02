@@ -157,6 +157,17 @@ class TestRPG(unittest.TestCase):
         self.assertEqual(len(password), 20)
         self.assertEqual(len(set(password)), 20)
 
+    def test_non_duplicate_password_accepts_maximum_length(self):
+        pg = PasswordGenerator()
+        password = pg.non_duplicate_password(80)
+        self.assertEqual(len(password), 80)
+        self.assertEqual(len(set(password)), 80)
+
+    def test_non_duplicate_password_reports_maximum_length(self):
+        pg = PasswordGenerator()
+        with self.assertRaisesRegex(ValueError, "maxlen cannot exceed 80 characters"):
+            pg.non_duplicate_password(81)
+
 
 if __name__ == '__main__':
     unittest.main()
