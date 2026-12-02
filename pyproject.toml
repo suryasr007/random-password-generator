@@ -18,3 +18,8 @@ Issues = "https://github.com/suryasr007/random-password-generator/issues"
 
 [tool.setuptools]
 py-modules = ["password_generator"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6 ; python_full_version >= '3.11'",
+]
