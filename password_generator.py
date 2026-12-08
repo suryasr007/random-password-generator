@@ -164,8 +164,12 @@ class PasswordGenerator:
         _secure_random.shuffle(final_pass)
         return "".join(final_pass)
 
-    def non_duplicate_password(self, maxlen: int) -> str:
+    def non_duplicate_password(self, maxlen: int) -> str:   
         """Generate a password with no repeated characters."""
+        if isinstance(maxlen, bool) or not isinstance(maxlen, int):
+            raise TypeError("maxlen must be an integer.")
+        if maxlen < 0:
+            raise ValueError("maxlen must be non-negative.")
         limit = len(self._allchars)
         if maxlen > limit:
             raise ValueError(f"maxlen cannot exceed {limit} characters.")

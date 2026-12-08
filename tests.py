@@ -169,6 +169,11 @@ class TestRPG(unittest.TestCase):
         pg = PasswordGenerator()
         with self.assertRaisesRegex(ValueError, "maxlen cannot exceed 80 characters"):
             pg.non_duplicate_password(81)
+    def test_non_duplicate_password_rejects_invalid_length(self):
+        pg = PasswordGenerator()
+        for length, error in ((-1, ValueError), (1.5, TypeError), ("2", TypeError), (True, TypeError)):
+            with self.subTest(length=length), self.assertRaisesRegex(error, "maxlen"):
+                pg.non_duplicate_password(length)
 
 
 if __name__ == '__main__':
